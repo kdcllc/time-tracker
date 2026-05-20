@@ -1,9 +1,9 @@
 {
-  "name": "time-tracker",
-  "displayName": "Time Tracker",
+  "name": "kdcllc-time-tracker",
+  "displayName": "Agentic AI Consulting Time Tracker",
   "description": "Local time tracking and PDF invoicing for consulting clients",
   "version": "1.0.0",
-  "publisher": "kingdavidconsulting",
+  "publisher": "kdcllc",
   "icon": "media/icon.png",
   "license": "MIT",
   "repository": {

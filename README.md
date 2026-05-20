@@ -8,7 +8,7 @@ VS Code extension for consulting time tracking and local PDF invoicing. Data is 
 - **Manual entries** — Add, edit, or delete time before invoicing
 - **Clients & projects** — Per-client hourly rates, billing addresses, customer IDs
 - **Weekly invoices** — Preview lines, exclude entries, generate PDF invoices with a professional consulting layout
-- **Local storage** — Database and PDFs in VS Code global storage (`~/.config/Code/User/globalStorage/kingdavidconsulting.time-tracker/` on Linux)
+- **Local storage** — Database and PDFs in VS Code global storage (`~/.config/Code/User/globalStorage/kdcllc.agentic-ai-time-tracker/` on Linux)
 
 ## Quick start
 
@@ -108,13 +108,22 @@ npm run package
 npm run vsce-package
 ```
 
-This produces `time-tracker-1.0.0.vsix` in the project root. Install locally with **Extensions → … → Install from VSIX**, or upload the file to the Marketplace.
+This produces `agentic-ai-time-tracker-1.0.0.vsix` in the project root. Install locally with **Extensions → … → Install from VSIX**, or upload that file to the Marketplace.
+
+**Marketplace upload checklist**
+
+| Requirement | Value in `package.json` |
+|-------------|-------------------------|
+| Publisher (must match your Marketplace account) | `kdcllc` |
+| Extension ID (must be globally unique) | `agentic-ai-time-tracker` — not `time-tracker` (already taken) |
+
+Upload **`agentic-ai-time-tracker-1.0.0.vsix`**, not an older `time-tracker-*.vsix` from a previous build.
 
 ## Publish to VS Code Marketplace
 
-1. Create a [publisher](https://marketplace.visualstudio.com/manage) (e.g. `kingdavidconsulting`).
+1. Create a [publisher](https://marketplace.visualstudio.com/manage) (e.g. `kdcllc`).
 2. Create an Azure DevOps PAT with **Marketplace → Manage** scope.
-3. `npx vsce login kingdavidconsulting`
+3. `npx vsce login kdcllc`
 4. `npm run package && npm run vsce-package` then upload the `.vsix`, or `npx vsce publish`
 
 Ensure `publisher` in `package.json` matches your Marketplace publisher id.
