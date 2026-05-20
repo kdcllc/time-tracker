@@ -1,0 +1,284 @@
+{
+  "name": "time-tracker",
+  "displayName": "Time Tracker",
+  "description": "Local time tracking and PDF invoicing for consulting clients",
+  "version": "1.0.0",
+  "publisher": "kingdavidconsulting",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kdcllc/time-tracker"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "time tracking",
+    "invoice",
+    "consulting",
+    "billing"
+  ],
+  "activationEvents": [
+    "onView:timeTracker.tree",
+    "onView:timeTracker.explorer",
+    "onCommand:timeTracker.startTimer",
+    "onCommand:timeTracker.generateInvoice"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "timeTracker.startTimer",
+        "title": "Time Tracker: Start Timer",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "timeTracker.stopTimer",
+        "title": "Time Tracker: Stop Timer",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "timeTracker.discardTimer",
+        "title": "Time Tracker: Discard Timer"
+      },
+      {
+        "command": "timeTracker.addManualEntry",
+        "title": "Time Tracker: Add Manual Entry"
+      },
+      {
+        "command": "timeTracker.editEntry",
+        "title": "Time Tracker: Edit Entry"
+      },
+      {
+        "command": "timeTracker.deleteEntry",
+        "title": "Time Tracker: Delete Entry"
+      },
+      {
+        "command": "timeTracker.addClient",
+        "title": "Time Tracker: Add Client"
+      },
+      {
+        "command": "timeTracker.editClient",
+        "title": "Time Tracker: Edit Client"
+      },
+      {
+        "command": "timeTracker.addProject",
+        "title": "Time Tracker: Add Project"
+      },
+      {
+        "command": "timeTracker.linkWorkspace",
+        "title": "Time Tracker: Link Workspace to Client"
+      },
+      {
+        "command": "timeTracker.generateInvoice",
+        "title": "Time Tracker: Generate Invoice"
+      },
+      {
+        "command": "timeTracker.openInvoice",
+        "title": "Time Tracker: Open Invoice PDF"
+      },
+      {
+        "command": "timeTracker.openInvoicesFolder",
+        "title": "Time Tracker: Open Invoices Folder"
+      },
+      {
+        "command": "timeTracker.refresh",
+        "title": "Time Tracker: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "timeTracker.setCompanyLogo",
+        "title": "Time Tracker: Set Company Logo"
+      },
+      {
+        "command": "timeTracker.editCompanySettings",
+        "title": "Time Tracker: Edit Company Settings"
+      },
+      {
+        "command": "timeTracker.syncNow",
+        "title": "Time Tracker: Sync Now"
+      },
+      {
+        "command": "timeTracker.showLastSync",
+        "title": "Time Tracker: Show Last Sync Time"
+      }
+    ],
+    "views": {
+      "time-tracker": [
+        {
+          "id": "timeTracker.tree",
+          "name": "Time Tracker"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "timeTracker.explorer",
+          "name": "Time Tracker"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "time-tracker",
+          "title": "Time Tracker",
+          "icon": "media/clock.svg"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "timeTracker.refresh",
+          "when": "view == timeTracker.tree || view == timeTracker.explorer",
+          "group": "navigation"
+        },
+        {
+          "command": "timeTracker.startTimer",
+          "when": "view == timeTracker.tree || view == timeTracker.explorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "timeTracker.editClient",
+          "when": "(view == timeTracker.tree || view == timeTracker.explorer) && viewItem == client",
+          "group": "inline"
+        },
+        {
+          "command": "timeTracker.addProject",
+          "when": "(view == timeTracker.tree || view == timeTracker.explorer) && viewItem == client",
+          "group": "1_add"
+        },
+        {
+          "command": "timeTracker.editEntry",
+          "when": "(view == timeTracker.tree || view == timeTracker.explorer) && viewItem == entry",
+          "group": "inline"
+        },
+        {
+          "command": "timeTracker.deleteEntry",
+          "when": "(view == timeTracker.tree || view == timeTracker.explorer) && viewItem == entry",
+          "group": "2_delete"
+        },
+        {
+          "command": "timeTracker.openInvoice",
+          "when": "(view == timeTracker.tree || view == timeTracker.explorer) && viewItem == invoice",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "timeTracker.startTimer",
+          "when": "true"
+        },
+        {
+          "command": "timeTracker.stopTimer",
+          "when": "true"
+        },
+        {
+          "command": "timeTracker.generateInvoice",
+          "when": "true"
+        },
+        {
+          "command": "timeTracker.editCompanySettings",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Time Tracker",
+      "properties": {
+        "timeTracker.company.name": {
+          "type": "string",
+          "default": "Acme Consulting LLC",
+          "description": "Your company name on invoices (issuer block)"
+        },
+        "timeTracker.company.addressLine1": {
+          "type": "string",
+          "default": "123 Market Street",
+          "description": "Company address line 1"
+        },
+        "timeTracker.company.addressLine2": {
+          "type": "string",
+          "default": "Springfield, IL 62701",
+          "description": "Company address line 2 (city, state, zip)"
+        },
+        "timeTracker.company.email": {
+          "type": "string",
+          "default": "billing@acme-consulting.example",
+          "description": "Company email on invoices"
+        },
+        "timeTracker.company.paymentInstructions": {
+          "type": "string",
+          "default": "",
+          "description": "Payment instructions footer on invoices"
+        },
+        "timeTracker.company.logoPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to company logo image (PNG or JPEG) embedded at the top of invoice PDFs. Supports ~ for home directory."
+        },
+        "timeTracker.weekStartsOn": {
+          "type": "string",
+          "enum": [
+            "monday",
+            "sunday"
+          ],
+          "default": "monday",
+          "description": "First day of the work week for invoice periods"
+        },
+        "timeTracker.defaultWorkWeek": {
+          "type": "string",
+          "enum": [
+            "previous",
+            "current"
+          ],
+          "default": "previous",
+          "description": "Default week when generating an invoice"
+        },
+        "timeTracker.roundingMinutes": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Round stopped timer to nearest N minutes (0 = no rounding)"
+        },
+        "timeTracker.sync.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sync clients, entries, and invoice metadata across machines via VS Code Settings Sync"
+        },
+        "timeTracker.invoiceExportPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional folder to also copy generated PDFs (e.g. ~/Documents/Invoices)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "node esbuild.mjs --production",
+    "lint": "tsc --noEmit",
+    "test": "node --test test/*.test.js",
+    "vsce-package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.10",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "sql.js": "^1.10.3"
+  }
+}
